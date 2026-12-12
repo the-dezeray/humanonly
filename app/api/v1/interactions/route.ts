@@ -11,7 +11,7 @@ export async function OPTIONS(request: Request) {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && !isOriginAllowed(origin)) {
+  if (origin && !isOriginAllowed(origin, request)) {
     return apiError("This origin is not allowlisted for interaction ingestion.", 403);
   }
 

@@ -60,13 +60,16 @@ For durable data, attach a Render disk and point the app at it, or move
 
 - `GET /api/v1/articles/:id/attestation` answers `Access-Control-Allow-Origin: *`
   and exposes the signature headers. Attestations are public evidence.
-- `POST /api/v1/interactions` echoes only an allowlisted origin. Requests with a
-  non-allowlisted `Origin` header get `403`.
+- `POST /api/v1/interactions` accepts the service's own origin automatically, so
+  the built-in journal and lab work before any configuration. Requests from any
+  other origin must be listed in `HUMANONLY_ALLOWED_ORIGINS`; otherwise they get
+  `403`.
 - `OPTIONS` is implemented on both routes, so a publisher's own domain can load
   the SDK and post without a proxy.
 
 `localhost` and `127.0.0.1` are accepted as origins so the same build works
-locally. Add every real publication origin to `HUMANONLY_ALLOWED_ORIGINS`.
+locally. Add every external publication origin to `HUMANONLY_ALLOWED_ORIGINS`;
+you do not need to add the Render service URL itself.
 
 ## Notes
 

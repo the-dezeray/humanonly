@@ -28,9 +28,20 @@ function isLocalOrigin(origin: string) {
   }
 }
 
-export function isOriginAllowed(origin: string | null) {
+function ownOrigin(request: Request) {
+  try {
+    return normalise(new URL(request.url).origin);
+  } catch {
+    return null;
+  }
+}
+
+export function isOriginAllowed(origin: string | null, request?: Request) {
   if (!origin || origin === "null") return false;
   const candidate = normalise(origin);
+  // Same-origin requests always work, even before the owner has configured a
+  // public origin allowlist. A browser cannot forge the host it is talking to.
+  if (request && candidate === ownOrigin(request)) return true;
   return configuredOrigins().includes(candidate) || isLocalOrigin(candidate);
 }
 
@@ -61,7 +72,7 @@ export function writeCorsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get("origin");
   const headers = baseHeaders();
   if (!origin) return { ...headers, "access-control-allow-origin": "*" };
-  if (isOriginAllowed(origin)) {
+  if (isOriginAllowed(origin, request)) {
     return { ...headers, "access-control-allow-origin": origin };
   }
   return headers;
@@ -69,7 +80,7 @@ export function writeCorsHeaders(request: Request): Record<string, string> {
 
 export function preflight(request: Request, mode: "read" | "write") {
   const origin = request.headers.get("origin");
-  if (mode === "write" && origin && !isOriginAllowed(origin)) {
+  if (mode === "write" && origin && !isOriginAllowed(origin, request)) {
     return new Response(null, { status: 403, headers: writeCorsHeaders(request) });
   }
   return new Response(null, {

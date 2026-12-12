@@ -13,8 +13,9 @@ services:
       # across deploys. Rotating it invalidates previously issued signatures.
       - key: HUMANONLY_SECRET
         generateValue: true
-      # Comma-separated browser origins allowed to POST interaction packets.
-      # Set this to the public site origin after the first deploy.
+      # Comma-separated *external* browser origins allowed to POST interaction
+      # packets. The service's own origin is always accepted. Leave empty for
+      # the built-in journal, or add a publisher domain later.
       - key: HUMANONLY_ALLOWED_ORIGINS
         sync: false
       - key: NODE_VERSION
