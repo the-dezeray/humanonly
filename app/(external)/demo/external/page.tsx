@@ -62,7 +62,7 @@ export default function ExternalDemoPage() {
         </div>
       </header>
 
-      <div className="field-shell field-grid">
+      <main className="field-shell field-grid">
         <article className="field-article">
           <div className="field-article-meta">
             <span>{formatDate(article.publishedAt ?? article.updatedAt)}</span>
@@ -155,7 +155,7 @@ export default function ExternalDemoPage() {
             </p>
           </div>
         </aside>
-      </div>
+      </main>
 
       <footer className="field-footer">
         <div className="field-shell field-footer-inner">

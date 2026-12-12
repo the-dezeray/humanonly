@@ -6,8 +6,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const user = await getCurrentUser();
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <SiteHeader user={user} />
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <SiteFooter />
     </>
   );

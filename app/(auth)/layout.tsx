@@ -4,6 +4,9 @@ import { Logo } from "@/components/logo";
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="auth-shell">
+      <a href="#auth-content" className="skip-link">
+        Skip to content
+      </a>
       <aside className="auth-aside">
         <div className="auth-aside-top">
           <Logo className="logo-invert" />
@@ -45,7 +48,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <span />
         </div>
       </aside>
-      <main className="auth-main">
+      <main className="auth-main" id="auth-content">
         <div className="auth-mobile-brand">
           <Logo />
           <Link href="/">Back to journal ↗</Link>

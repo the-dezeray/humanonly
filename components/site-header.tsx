@@ -26,7 +26,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
       <div className="shell header-inner">
         <div className="header-brand">
           <Logo />
-          <span className="header-tag">Trust layer for publishing</span>
+          <span className="header-tag">Participation evidence layer</span>
         </div>
 
         <nav className="main-nav" aria-label="Main">
@@ -97,7 +97,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
               </Link>
             ))}
             <Link href="/demo/external" className="mobile-nav-link" onClick={() => setOpen(false)}>
-              External demo
+              Simulated integration
               <span aria-hidden="true">↗</span>
             </Link>
           </nav>
