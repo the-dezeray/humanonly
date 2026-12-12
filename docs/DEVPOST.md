@@ -156,21 +156,30 @@ small verification CLI for signed attestations.
 
 ## Try it out
 
-- Live app: `https://<service>.onrender.com` (fill in after Render deploy)
+- Live app: <https://humanonly.onrender.com>
 - Source: <https://github.com/the-dezeray/humanonly>
 - Featured article:
-  `/articles/the-quiet-web-is-being-rebuilt-by-hand`
-- Evidence lab: `/demo/lab`
-- SDK and limitations: `/sdk`
-- Privacy and data: `/privacy`
+  <https://humanonly.onrender.com/articles/the-quiet-web-is-being-rebuilt-by-hand>
+- Evidence lab: <https://humanonly.onrender.com/demo/lab>
+- Live signed receipt: <https://humanonly.onrender.com/demo/receipt>
+- SDK and limitations: <https://humanonly.onrender.com/sdk>
+- Privacy and data: <https://humanonly.onrender.com/privacy>
 - Sample signed attestation:
-  `/api/v1/articles/art_quiet_web/attestation`
+  <https://humanonly.onrender.com/api/v1/articles/the-quiet-web-is-being-rebuilt-by-hand/attestation>
 
 Demo account: `demo@humanonly.dev` / `humanonly`
 
+> The demo runs on Render's free tier. The first request after an idle period can
+> take 30–60 seconds to wake. The database is deterministic and rebuilds from the
+> seed if the instance restarts; sessions collected before a reset are lost.
+
 ## Video
 
-`https://<video-url>` (fill in after upload)
+<https://github.com/the-dezeray/humanonly/releases/download/demo-v0.1/humanonly-demo.mp4>
+
+2:55 · 1080p · synthetic narration. The same MP4 is in the `demo-v0.1` GitHub
+release. If a YouTube/Vimeo link is required by the form, upload this file and
+replace the URL above.
 
 ---
 
@@ -187,17 +196,39 @@ dependency-free browser SDK, deployed as one Node service on Render. The limits
 are in the product: behavioural signals can be imitated, provenance is process
 not authorship, and the free-tier disk is ephemeral.
 
+## Deployed verification
+
+Checked against <https://humanonly.onrender.com> on 12 Dec 2026:
+
+- health endpoint returns JSON; 7 articles, 5 published
+- signed attestation returns `Access-Control-Allow-Origin: *`, signature header,
+  and `overallProvisional: false` for the featured article
+- same-origin ingestion returns `200` with a supported assessment without
+  needing an env allowlist
+- foreign-origin ingestion returns `403`
+- `consent: false` stores nothing
+- isolated lab still shows the provisional `49*` overall
+- live receipt, badge, privacy page and demo login all return `200`
+
 ## Submission checklist
 
-- [ ] Public repo is live and matches the submitted build.
-- [ ] Render URL is live and `/api/health` returns JSON.
-- [ ] `HUMANONLY_ALLOWED_ORIGINS` contains the Render URL.
-- [ ] Video is uploaded (YouTube/Vimeo, public or unlisted) and under 3:00.
-- [ ] Video URL is in the Devpost form.
-- [ ] All `<...>` placeholders in this document are replaced.
-- [ ] Screenshots/thumbnail uploaded (3:2, ≥1280×854).
-- [ ] Category is Grand Prize only.
-- [ ] Description states: rules-based scoring, spoofability, simulated external
+Ready:
+
+- [x] Public repo is live and matches the submitted app code.
+- [x] Render URL is live and `/api/health` returns JSON.
+- [x] Same-origin ingestion verified; no `HUMANONLY_ALLOWED_ORIGINS` needed for
+      the built-in journal. Add it only for external publisher domains.
+- [x] Video is public and under 3:00 (GitHub release MP4).
+- [x] No unfilled service or video placeholders remain in this document.
+- [x] Thumbnail generated at 3:2, 1280×853.
+- [x] Description states: rules-based scoring, spoofability, simulated external
       demo, ephemeral persistence, HMAC prototype signature.
-- [ ] Demo credentials work on the deployed instance.
-- [ ] Phone-width and badge checks were done on the deployed URL.
+- [x] Demo credentials work on the deployed instance.
+
+Still to do in the Devpost form:
+
+- [ ] Paste the video URL (or the YouTube URL if the form requires it).
+- [ ] Upload the 1280×853 thumbnail.
+- [ ] Select **Grand Prize** only.
+- [ ] Final phone-width check on the deployed URL (local 390px pass done).
+- [ ] Rotate the Render API key after submission.

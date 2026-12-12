@@ -1,5 +1,14 @@
 # HumanOnly — 3-minute demo video
 
+**Final render:** 2:55, 1920×1080, 30fps, synthetic narration
+(`en-US-AndrewNeural`). Public MP4:
+<https://github.com/the-dezeray/humanonly/releases/download/demo-v0.1/humanonly-demo.mp4>.
+
+This document is the recording script and shot list used for that render. Keep it
+for a re-record; the timed section order is home → article consent and reader
+evidence → live receipt → evidence lab → SDK → privacy → simulated external
+badge → limitations → end card.
+
 Target length: **2:48–2:55** (hard limit 3:00). Record at 1920×1080, 30fps.
 Speak at a calm pace; the on-screen action carries the argument.
 
@@ -159,6 +168,6 @@ If the recording runs long, drop the `/privacy` section and one lab case. Keep:
 ## Assets to have ready
 
 - Public repo: <https://github.com/the-dezeray/humanonly>
-- Render URL: `https://<service>.onrender.com` (fill in after deploy)
+- Render URL: <https://humanonly.onrender.com>
 - Devpost thumbnail: 3:2 image, at least 1280×854. Use the home hero at
   1440×960.

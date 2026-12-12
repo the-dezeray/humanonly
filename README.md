@@ -15,6 +15,10 @@ The claim is deliberately narrow: **evidence, not proof.** HumanOnly reports
 what it observed, how confident it is, and what it cannot conclude. It is not an
 AI detector and does not read the words anyone types.
 
+**Live:** <https://humanonly.onrender.com> — free Render tier, so the first
+request after idle can take 30–60 seconds.  
+**Demo video (2:55):** <https://github.com/the-dezeray/humanonly/releases/tag/demo-v0.1>
+
 ---
 
 ## Quick start
@@ -73,14 +77,17 @@ pnpm simulate --base http://localhost:3001 --article art_long_field
    a different design on its own route, but it is still inside this deployment.
    A real installation would load the absolute SDK URL from an allowlisted
    origin.
-4. **Read the integration guide** — `/sdk`. Install, badge, consent, protocol,
+4. **Open the live receipt** — `/demo/receipt`. The page fetches the signed
+   attestation at runtime and shows the status, signature header and exact JSON
+   your browser receives.
+5. **Read the integration guide** — `/sdk`. Install, badge, consent, protocol,
    the exact feature list, privacy model and limitations.
-5. **Read the privacy page** — `/privacy`. The collected fields, the fields that
+6. **Read the privacy page** — `/privacy`. The collected fields, the fields that
    are never collected, consent choices, retention, and the signing caveat.
-6. **Write and publish** — log in, open the dashboard, create a draft. The
+7. **Write and publish** — log in, open the dashboard, create a draft. The
    full-screen editor tracks typing/pasting, revisions, edit sessions and
    autosave. Publishing emits provenance events and an attestation.
-7. **Inspect the API** —
+8. **Inspect the API** —
    `/api/v1/articles/art_quiet_web/attestation` returns signed JSON; the
    `x-humanonly-signature` header carries the HMAC.
 

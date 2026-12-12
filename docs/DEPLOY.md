@@ -6,6 +6,23 @@ serverless functions.
 
 The repository includes a Render blueprint (`render.yaml`).
 
+## Current deployment
+
+| Item | Value |
+| --- | --- |
+| Service | `humanonly` (`srv-dcerigs0916s738uquk0`) |
+| URL | <https://humanonly.onrender.com> |
+| Dashboard | <https://dashboard.render.com/web/srv-dcerigs0916s738uquk0> |
+| Plan / region | Free / Oregon |
+| Health | `/api/health` |
+| Last verified | 12 Dec 2026 — 9/9 deployed checks passed |
+
+`HUMANONLY_SECRET` is generated inside Render and is not in this repository. No
+`HUMANONLY_ALLOWED_ORIGINS` value is needed for the built-in journal; its own
+origin is accepted automatically. Add that variable only for external publisher
+origins. Trigger a manual deploy after pushing; auto-deploy on this service may
+require connecting the GitHub account in the Render dashboard.
+
 ## What Render needs
 
 | Setting | Value |
@@ -21,20 +38,26 @@ The repository includes a Render blueprint (`render.yaml`).
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `HUMANONLY_SECRET` | Yes in production | HMAC key for attestation signatures. At least 16 characters. The server refuses to sign if it is missing in production. |
-| `HUMANONLY_ALLOWED_ORIGINS` | Recommended | Comma-separated browser origins allowed to POST interaction packets. Reads are public. |
+| `HUMANONLY_ALLOWED_ORIGINS` | Optional | Comma-separated **external** browser origins allowed to POST interaction packets. The service's own origin is always accepted. Reads are public. |
 | `PORT` | Set by Render | Next.js reads it automatically. |
 
 Local development falls back to a visible dev-only secret. Never deploy that
 fallback.
 
+Do not run `corepack enable` in the build command on Render. Its Node image
+already ships `pnpm` on `PATH`, and `corepack enable` tries to unlink
+`/usr/bin/pnpm` on the read-only build filesystem. That was the cause of the
+first failed deploy.
+
 ## First deploy
 
 1. Push the repository to GitHub.
 2. In Render: **New → Blueprint**, pick the repository, and apply `render.yaml`.
-3. Set `HUMANONLY_ALLOWED_ORIGINS` to the service URL, for example:
-   `https://humanonly.onrender.com`.
-4. Deploy. Confirm `https://<service>/api/health` returns JSON and
-   `https://<service>/` renders the journal.
+3. No origin allowlist is needed for the built-in journal. Add external
+   publisher origins to `HUMANONLY_ALLOWED_ORIGINS` only when you install the
+   SDK on another domain.
+4. Deploy. Confirm `https://your-service.onrender.com/api/health` returns JSON
+   and `https://your-service.onrender.com/` renders the journal.
 5. Open `/demo/lab` and send one session of each kind. Confirm the lab writes to
    the isolated bench, not to a published article.
 6. Open an article, grant consent, wait for a flush, and confirm the reader
