@@ -1,0 +1,35 @@
+{
+  "name": "humanonly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HumanOnly — a human-participation evidence layer for online publishing.",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "build:sdk": "esbuild packages/sdk/src/index.ts --bundle --minify --format=iife --global-name=HumanOnlySDK --outfile=public/sdk/humanonly.js",
+    "dev:sdk": "esbuild packages/sdk/src/index.ts --bundle --format=iife --global-name=HumanOnlySDK --outfile=public/sdk/humanonly.js --watch",
+    "simulate": "node scripts/simulate.mjs",
+    "seed": "node scripts/reset-db.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.27.1",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
+  }
+}

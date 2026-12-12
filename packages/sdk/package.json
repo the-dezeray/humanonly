@@ -1,0 +1,28 @@
+{
+  "name": "@humanonly/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-gated, privacy-preserving interaction evidence for the open web.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "humanonly",
+    "provenance",
+    "attestation",
+    "privacy",
+    "interaction"
+  ],
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --global-name=HumanOnlySDK --outfile=../../public/sdk/humanonly.js"
+  },
+  "sideEffects": false
+}

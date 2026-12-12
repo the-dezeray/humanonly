@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: humanonly
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Signing key for attestations. Generated once by Render and kept stable
+      # across deploys. Rotating it invalidates previously issued signatures.
+      - key: HUMANONLY_SECRET
+        generateValue: true
+      # Comma-separated browser origins allowed to POST interaction packets.
+      # Set this to the public site origin after the first deploy.
+      - key: HUMANONLY_ALLOWED_ORIGINS
+        sync: false
+      - key: NODE_VERSION
+        value: "24"
