@@ -21,9 +21,10 @@ export function SiteFooter() {
             <span className="footer-heading">Product</span>
             <Link href="/sdk">SDK &amp; API</Link>
             <Link href="/demo/lab">Evidence lab</Link>
-            <Link href="/demo/external">External demo</Link>
+            <Link href="/demo/external">Simulated integration</Link>
+            <Link href="/demo/receipt">Live attestation</Link>
             <Link href="/api/v1/articles/the-quiet-web-is-being-rebuilt-by-hand/attestation">
-              Sample attestation
+              Raw API
             </Link>
           </div>
           <div className="footer-col">

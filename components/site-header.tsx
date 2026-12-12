@@ -26,7 +26,7 @@ export function SiteHeader({ user }: { user: PublicUser | null }) {
       <div className="shell header-inner">
         <div className="header-brand">
           <Logo />
-          <span className="header-tag">Participation evidence layer</span>
+          <span className="header-tag">Evidence layer</span>
         </div>
 
         <nav className="main-nav" aria-label="Main">

@@ -795,6 +795,126 @@
   }
 }
 
+/* Live attestation receipt */
+
+.receipt-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.receipt-hero-pill .mono {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 228, 0.5);
+}
+
+.receipt {
+  display: grid;
+  gap: 18px;
+}
+
+.receipt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt-endpoint {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.receipt-stats {
+  display: grid;
+  grid-template-columns: 120px 120px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.receipt-stats > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(251, 248, 240, 0.6);
+}
+
+.receipt-stats span {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.receipt-stats b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.receipt .code-block pre {
+  max-height: 430px;
+}
+
+.receipt-note {
+  max-width: 760px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.receipt-error {
+  padding: 18px;
+  border: 1px solid var(--rust);
+  border-radius: 14px;
+  color: var(--rust);
+  font-size: 14px;
+}
+
+.receipt-back {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.receipt-back a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .receipt-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .receipt-signature {
+    grid-column: 1 / -1;
+  }
+
+  .receipt-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Privacy page */
 
 .privacy-list {
