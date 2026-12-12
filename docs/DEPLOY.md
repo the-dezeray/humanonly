@@ -11,7 +11,7 @@ The repository includes a Render blueprint (`render.yaml`).
 | Setting | Value |
 | --- | --- |
 | Runtime | Node |
-| Build command | `corepack enable && pnpm install --frozen-lockfile && pnpm build` |
+| Build command | `pnpm install --frozen-lockfile && pnpm build` |
 | Start command | `pnpm start` |
 | Health check | `/api/health` |
 | Node version | 24 |

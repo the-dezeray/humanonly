@@ -4,7 +4,10 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    # Render's Node image ships with pnpm already on PATH. Do not run
+    # `corepack enable` here: it tries to rewrite /usr/bin/pnpm, which is
+    # read-only in the build container.
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
     startCommand: pnpm start
     healthCheckPath: /api/health
     autoDeploy: true

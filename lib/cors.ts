@@ -28,11 +28,24 @@ function isLocalOrigin(origin: string) {
   }
 }
 
-function ownOrigin(request: Request) {
+function requestHost(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-host");
+  const host = forwarded?.split(",")[0]?.trim() || request.headers.get("host");
+  if (host) return host;
   try {
-    return normalise(new URL(request.url).origin);
+    return new URL(request.url).host;
   } catch {
     return null;
+  }
+}
+
+function isSameOrigin(origin: string, request: Request) {
+  try {
+    // Compare host, not scheme: Render terminates TLS at its proxy, so the
+    // request URL can say http while the browser correctly sends https.
+    return new URL(origin).host === requestHost(request);
+  } catch {
+    return false;
   }
 }
 
@@ -40,8 +53,8 @@ export function isOriginAllowed(origin: string | null, request?: Request) {
   if (!origin || origin === "null") return false;
   const candidate = normalise(origin);
   // Same-origin requests always work, even before the owner has configured a
-  // public origin allowlist. A browser cannot forge the host it is talking to.
-  if (request && candidate === ownOrigin(request)) return true;
+  // public origin allowlist. A browser cannot forge the Host it is talking to.
+  if (request && isSameOrigin(candidate, request)) return true;
   return configuredOrigins().includes(candidate) || isLocalOrigin(candidate);
 }
 
